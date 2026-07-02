@@ -1,0 +1,19 @@
+# Core pipeline (CLI path). Pinned loosely; tighten before you deploy.
+pyyaml>=6.0
+python-dotenv>=1.0
+psycopg2-binary>=2.9
+pgvector>=0.2.5
+numpy>=1.24
+sentence-transformers>=2.2      # pulls torch; the biggest install
+tqdm>=4.66
+
+# --- Optional ingestion formats (uncomment if your corpus needs them) ---
+# pypdf>=4.0                     # PDF ingestion
+# beautifulsoup4>=4.12          # HTML ingestion
+
+# --- Optional hosted LLM providers (only if llm.provider is set to them) ---
+# openai>=1.0
+# anthropic>=0.34
+
+# --- Optional: fetch a larger public corpus (scripts/download_corpus.py) ---
+# datasets>=2.16

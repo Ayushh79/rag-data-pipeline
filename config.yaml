@@ -1,0 +1,37 @@
+# Non-secret configuration. Secrets (DB password, API keys) come from the
+# environment / .env only -- see .env.example. This file is safe to commit.
+
+paths:
+  corpus_dir: data/corpus          # relative to repo root
+
+embedding:
+  model_name: sentence-transformers/all-MiniLM-L6-v2   # local, free, 384-dim
+  dim: 384                         # MUST match the model; recreate chunks table if changed
+  batch_size: 32
+  normalize: true                  # unit-norm vectors -> cosine == dot product
+
+chunking:
+  chunk_size: 800                  # soft max characters per chunk (~200 tokens)
+  chunk_overlap: 120               # characters carried into the next chunk
+
+retrieval:
+  top_k: 4                         # chunks returned per query
+
+llm:
+  provider: extractive             # extractive | ollama | openai | anthropic
+  model: ""                        # e.g. "llama3.2" (ollama); provider model id otherwise
+  ollama_url: http://localhost:11434
+  max_tokens: 512
+  temperature: 0.1
+
+database:
+  host: localhost
+  port: 5432
+  dbname: ragdb
+  user: raguser
+  # password: comes from PGPASSWORD env or the full DATABASE_URL env var
+
+eval:
+  eval_set: eval/eval_set.yaml
+  top_k: 4
+  hit_rate_threshold: 0.7          # pipeline quality gate
