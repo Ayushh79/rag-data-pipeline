@@ -189,10 +189,3 @@ The chunking logic has unit tests that need no database or model:
 export PYTHONPATH=src
 python -m unittest discover -s tests -v
 ```
-
-## What comes next
-
-This README covers building and running the project. The conceptual walkthrough
-(RAG fundamentals, embeddings, vector search, chunking tradeoffs, retrieval
-evaluation, reproducibility) and the interview-prep drills are the next step,
-handled in conversation once the project is in place.
